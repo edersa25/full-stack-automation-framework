@@ -1,0 +1,11 @@
+from api.users_api import UsersAPI
+import pytest
+
+
+@pytest.mark.api
+class TestUsersAPI:
+    def test_get_users(self):
+        response = UsersAPI().get_users()
+
+        assert response.status_code == 200
+        assert isinstance(response.json(), list)
