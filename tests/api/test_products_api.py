@@ -4,8 +4,13 @@ import pytest
 
 @pytest.mark.api
 class TestProductsAPI:
+
     def test_get_products(self):
         response = ProductsAPI().get_products()
 
         assert response.status_code == 200
-        assert isinstance(response.json(), list)
+
+        products = response.json()
+
+        assert isinstance(products, list)
+        assert len(products) > 0

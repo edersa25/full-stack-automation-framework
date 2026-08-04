@@ -39,3 +39,9 @@ jobs:
       - name: Run Database Tests
         run: |
           pipenv run pytest tests/database
+
+env:
+  BASE_URL: https://www.saucedemo.com/
+  API_BASE_URL: https://fakestoreapi.com
+  BROWSER: chrome
+  TIMEOUT: 10
