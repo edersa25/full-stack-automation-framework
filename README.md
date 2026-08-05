@@ -1,32 +1,31 @@
 Full Stack QA Automation Framework
 
-A full-stack QA Automation Framework built with Python, Pytest, Selenium, API Testing, Database Testing, and the Page Object Model (POM). This project demonstrates UI, API, database, and end-to-end automation testing practices commonly used in modern QA teams.
+A Python-based QA Automation Framework that demonstrates UI, API, and Database testing using industry-standard tools and best practices.
+
+This project was built to showcase the skills expected from an entry-level QA Automation Engineer, including test automation, API validation, database verification, reporting, and continuous integration.
 
 Features
 
-UI Automation with Selenium WebDriver
-API Testing using Requests
-Database validation
-End-to-End testing
+UI Automation with Selenium
+API Testing with Requests
+Database Testing with SQLAlchemy and SQLite
+Pytest Test Framework
+HTML Test Reports
+Environment Variable Configuration
 Page Object Model (POM)
-Pytest test framework
-HTML test reports
-Environment variable support with .env
-GitHub-ready project structure
-Easily extendable framework
+Repository Pattern for Database Access
+GitHub Actions Continuous Integration
 
-Technologies
+Tech Stack
 
-Python
+Python 3.12
+Selenium
 Pytest
-Selenium WebDriver
 Requests
-MySQL
-SQL
-webdriver-manager
-python-dotenv
-Git
-GitHub
+SQLAlchemy
+SQLite
+Pipenv
+GitHub Actions
 
 Project Structure
 
@@ -34,43 +33,37 @@ full-stack-automation-framework/
 │
 ├── api/
 ├── config/
-├── data/
 ├── database/
-├── logs/
 ├── pages/
 ├── reports/
 ├── screenshots/
-├── sql/
 ├── tests/
 │   ├── api/
 │   ├── database/
-│   ├── e2e/
 │   └── ui/
 ├── utils/
-│
-├── conftest.py
-├── pytest.ini
+├── .github/
+│   └── workflows/
+├── .env.example
 ├── Pipfile
-├── README.md
-└── .env.example
+├── pytest.ini
+└── README.md
 
 Installation
 
-Clone the repository:
+Clone the repository.
 
 git clone https://github.com/edersa25/full-stack-automation-framework.git
 
-Navigate into the project:
+Move into the project.
 
 cd full-stack-automation-framework
 
-Install dependencies:
-
-pip install pipenv
+Install dependencies.
 
 pipenv install
 
-Activate the virtual environment:
+Activate the virtual environment.
 
 pipenv shell
 
@@ -80,62 +73,102 @@ Create a .env file in the project root.
 
 Example:
 
-BASE_URL=https://demo.opencart.com/
-
-API_BASE_URL=https://fakestoreapi.com
-
+BASE_URL=https://www.saucedemo.com
+API_BASE_URL=https://dummyjson.com
 BROWSER=chrome
-
 TIMEOUT=10
-
-DB_HOST=localhost
-DB_PORT=3306
-DB_NAME=qa_automation_framework
-DB_USER=root
-DB_PASSWORD=Your_Password_Here
 
 Running Tests
 
-Run every test:
+Run all tests.
 
-python -m pipenv run pytest
+pipenv run pytest
 
-Run UI tests:
+Run UI tests.
 
-python -m pipenv run pytest -m ui
+pipenv run pytest tests/ui
 
-Run API tests:
+Run API tests.
 
-python -m pipenv run pytest -m api
+pipenv run pytest tests/api
 
-Run database tests:
+Run Database tests.
 
-python -m pipenv run pytest -m database
+pipenv run pytest tests/database
 
-Run end-to-end tests:
+Test Reports
 
-python -m pipenv run pytest -m e2e
+Generate an HTML report.
 
-Generate HTML report:
+pipenv run pytest --html=reports/report.html
 
-python -m pipenv run pytest --html=reports/report.html --self-contained-html
+The report will be saved in the reports directory.
 
-Current Test Coverage
+Test Coverage
+
+UI Tests
+
+Login validation
+Successful login
+Invalid login
+Navigation
+Logout
+
+API Tests
+
+Get Products
+Get Users
+
+Database Tests
+
+Verify users exist
+Verify admin user exists
+
+Continuous Integration
+
+GitHub Actions automatically runs the test suite whenever code is pushed to the repository.
+
+The workflow executes:
 
 UI Tests
 API Tests
 Database Tests
-End-to-End Tests
+
+Design Patterns
+
+This framework follows several common automation design patterns.
+
+Page Object Model (POM)
+Repository Pattern
+Reusable API Client
+Configuration Management
+Test Isolation
+
+Skills Demonstrated
+
+Test Automation
+UI Automation
+API Testing
+Database Validation
+SQL Queries
+Selenium WebDriver
+SQLAlchemy
+SQLite
+Python
+Requests
+Pytest
+Continuous Integration
+GitHub Actions
+HTML Reporting
 
 Future Improvements
 
-Cross-browser execution
-Parallel execution
-Docker support
-CI/CD with GitHub Actions
-Allure reporting
-Additional API coverage
-Expanded database validations
+Parallel Test Execution
+Allure Reporting
+Docker Support
+API Schema Validation
+Data-Driven Testing
+Cross-Browser Testing
 
 Author
 
