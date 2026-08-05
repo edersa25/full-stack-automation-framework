@@ -42,6 +42,6 @@ jobs:
 
 env:
   BASE_URL: https://www.saucedemo.com/
-  API_BASE_URL: https://fakestoreapi.com
+  API_BASE_URL: https://dummyjson.com
   BROWSER: chrome
   TIMEOUT: 10

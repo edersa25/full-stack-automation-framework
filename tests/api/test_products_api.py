@@ -10,7 +10,8 @@ class TestProductsAPI:
 
         assert response.status_code == 200
 
-        products = response.json()
+        data = response.json()
 
-        assert isinstance(products, list)
-        assert len(products) > 0
+        assert "products" in data
+        assert isinstance(data["products"], list)
+        assert len(data["products"]) > 0

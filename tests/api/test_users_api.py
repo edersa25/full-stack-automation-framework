@@ -2,6 +2,10 @@ from api.users_api import UsersAPI
 import pytest
 
 
+from api.users_api import UsersAPI
+import pytest
+
+
 @pytest.mark.api
 class TestUsersAPI:
 
@@ -10,7 +14,8 @@ class TestUsersAPI:
 
         assert response.status_code == 200
 
-        users = response.json()
+        data = response.json()
 
-        assert isinstance(users, list)
-        assert len(users) > 0
+        assert "users" in data
+        assert isinstance(data["users"], list)
+        assert len(data["users"]) > 0
