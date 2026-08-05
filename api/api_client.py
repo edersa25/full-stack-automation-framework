@@ -1,3 +1,4 @@
+import time
 import requests
 
 
@@ -7,13 +8,14 @@ class APIClient:
         self.session = requests.Session()
 
     def get(self, endpoint):
-        return self.session.get(f"{self.base_url}{endpoint}")
+        url = f"{self.base_url}{endpoint}"
 
-    def post(self, endpoint, data):
-        return self.session.post(f"{self.base_url}{endpoint}", json=data)
+        for attempt in range(3):
+            response = self.session.get(url)
 
-    def put(self, endpoint, data):
-        return self.session.put(f"{self.base_url}{endpoint}", json=data)
+            if response.status_code == 200:
+                return response
 
-    def delete(self, endpoint):
-        return self.session.delete(f"{self.base_url}{endpoint}")
+            time.sleep(2)
+
+        return response
