@@ -7,6 +7,11 @@ class APIClient:
         self.base_url = base_url
         self.session = requests.Session()
 
+        self.session.headers.update({
+            "User-Agent": "Mozilla/5.0",
+            "Accept": "application/json"
+        })
+
     def get(self, endpoint):
         url = f"{self.base_url}{endpoint}"
 
